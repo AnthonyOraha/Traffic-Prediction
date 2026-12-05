@@ -190,6 +190,33 @@ cs549-traffic-forecasting/
 └── examples/getting_started.ipynb
 ```
 
+## EDA setup
+
+`notebooks/01_eda.ipynb` explores missing values, sensor coverage, speed
+distributions, daily patterns, and persistence errors. It uses the supplied
+loader and evaluator.
+
+Set up the local environment from this repository directory:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-eda.txt
+.venv/bin/python -m ipykernel install --prefix .venv --name traffic-eda --display-name "Traffic Prediction (.venv)"
+```
+
+Use `requirements-eda-lock.txt` instead of `requirements-eda.txt` to install
+the exact package versions used with Python 3.12.
+
+In Cursor, open the notebook and select `.venv/bin/python` or
+`Traffic Prediction (.venv)` as the kernel. Run the cells in order.
+To execute it from a terminal:
+
+```bash
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+```
+
+Plots and tables are saved in the notebook.
+
 ## Questions
 
 Post questions to the course discussion forum / Canvas so the whole class
