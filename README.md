@@ -190,11 +190,21 @@ cs549-traffic-forecasting/
 └── examples/getting_started.ipynb
 ```
 
-## EDA setup
+## Our notebooks
 
-`notebooks/01_eda.ipynb` explores missing values, sensor coverage, speed
-distributions, daily patterns, and persistence errors. It uses the supplied
-loader and evaluator.
+- `notebooks/01_eda.ipynb`: missing values, sensor coverage, speed distributions,
+  daily patterns, and the training/validation comparison.
+- `notebooks/02_persistence.ipynb`: our first baseline, with validation scores
+  and MAE from 5 to 60 minutes ahead.
+- `notebooks/03_ridge.ipynb`: per-sensor Ridge models, a small alpha comparison,
+  and validation errors alongside persistence.
+- `notebooks/04_gru.ipynb`: a small shared GRU trained on valid speed histories,
+  with validation comparisons against persistence and Ridge.
+- `notebooks/05_lstm.ipynb`: the same five-epoch experiment using LSTM,
+  with learning curves and comparisons against the recorded GRU results.
+
+Persistence repeats the latest speed and requires no training. We score it
+using the instructor's metrics and exclude invalid pairs with `valid_mask`.
 
 Set up the local environment from this repository directory:
 
@@ -213,9 +223,13 @@ To execute it from a terminal:
 
 ```bash
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/02_persistence.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/03_ridge.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/04_gru.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/05_lstm.ipynb
 ```
 
-Plots and tables are saved in the notebook.
+Plots and tables are saved in the notebooks.
 
 ## Questions
 
