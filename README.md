@@ -204,8 +204,9 @@ cs549-traffic-forecasting/
   with learning curves and comparisons against the recorded GRU results.
 - `notebooks/06_transformer.ipynb`: a small Transformer with learning curves
   and comparisons against the recorded recurrent-model results.
-- `notebooks/07_gru_improvement.ipynb`: a longer GRU baseline with early
-  stopping, time-of-day/weekend comparisons, saved weights, and forecast examples.
+- `notebooks/07_gru_improvement.ipynb`: six 20-epoch GRU comparisons using
+  calendar features and sensor identity, saved weights, and forecast examples.
+  Completed runs load from local checkpoints; missing runs train automatically.
 
 Persistence repeats the latest speed and requires no training. We score it
 using the instructor's metrics and exclude invalid pairs with `valid_mask`.
