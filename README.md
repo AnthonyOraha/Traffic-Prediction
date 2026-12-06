@@ -204,6 +204,8 @@ cs549-traffic-forecasting/
   with learning curves and comparisons against the recorded GRU results.
 - `notebooks/06_transformer.ipynb`: a small Transformer with learning curves
   and comparisons against the recorded recurrent-model results.
+- `notebooks/07_gru_improvement.ipynb`: a longer GRU baseline with early
+  stopping, time-of-day/weekend comparisons, saved weights, and forecast examples.
 
 Persistence repeats the latest speed and requires no training. We score it
 using the instructor's metrics and exclude invalid pairs with `valid_mask`.
@@ -230,6 +232,7 @@ To execute it from a terminal:
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/04_gru.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/05_lstm.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/06_transformer.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/07_gru_improvement.ipynb
 ```
 
 Plots and tables are saved in the notebooks.
