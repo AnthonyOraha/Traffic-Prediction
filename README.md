@@ -202,6 +202,8 @@ cs549-traffic-forecasting/
   with validation comparisons against persistence and Ridge.
 - `notebooks/05_lstm.ipynb`: the same five-epoch experiment using LSTM,
   with learning curves and comparisons against the recorded GRU results.
+- `notebooks/06_transformer.ipynb`: a small Transformer with learning curves
+  and comparisons against the recorded recurrent-model results.
 
 Persistence repeats the latest speed and requires no training. We score it
 using the instructor's metrics and exclude invalid pairs with `valid_mask`.
@@ -227,6 +229,7 @@ To execute it from a terminal:
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/03_ridge.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/04_gru.ipynb
 .venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/05_lstm.ipynb
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 notebooks/06_transformer.ipynb
 ```
 
 Plots and tables are saved in the notebooks.
